@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Your ID</title>
+  <meta name="description" content="Get Your ID instantly via WhatsApp.">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: none !important;
+      animation: none !important;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #f3f6f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0b7a6c;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Page container matching reference vertical card layout */
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card-page {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background-color: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(11, 122, 108, 0.12);
+    }
+
+    /* Top-right organic wave */
+    .top-wave {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 86%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top hero section */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 78px 24px 28px 24px;
+    }
+
+    .heart-link {
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .heart-svg {
+      width: 96px;
+      height: 82px;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0d7a6e;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #2f8f84;
+      max-width: 260px;
+    }
+
+    /* Middle deep teal block replacing the login form */
+    .action-panel {
+      position: relative;
+      z-index: 1;
+      margin: 0 12px;
+      background-color: #0c7c70;
+      padding: 40px 22px 42px 22px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .panel-note {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #e2f5f2;
+      margin-bottom: 24px;
+    }
+
+    /* Glossy aqua-to-teal pill CTA matching reference Sign in button */
+    .cta-btn {
+      display: block;
+      width: 78%;
+      margin: 0 auto;
+      padding: 14px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #98ece9 0%, #44bab5 55%, #239691 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .cta-btn:hover,
+    .cta-btn:focus-visible {
+      filter: brightness(0.95);
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    /* Bottom section matching reference social icons + footer link */
+    .footer-section {
+      position: relative;
+      z-index: 1;
+      padding: 24px 20px 26px 20px;
+      text-align: center;
+    }
+
+    .or-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #0d7a6e;
+      margin-bottom: 14px;
+    }
+
+    .ring-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .ring-link {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #ffffff;
+    }
+
+    .ring-teal {
+      border: 7px solid #0c7c70;
+    }
+
+    .ring-gold {
+      border: 7px solid #f0e27a;
+    }
+
+    /* Single instant pop-up modal (zero animation) */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(6, 48, 43, 0.62);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .popup-overlay.is-open {
+      display: flex;
+    }
+
+    .popup-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background-color: #ffffff;
+      border-top: 8px solid #0c7c70;
+      padding: 28px 22px 24px 22px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #0c7c70;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .popup-heart {
+      width: 58px;
+      height: 50px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .popup-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0d7a6e;
+      margin-bottom: 8px;
+    }
+
+    .popup-text {
+      font-size: 14px;
+      line-height: 1.45;
+      color: #2f6f68;
+      margin-bottom: 20px;
+    }
+
+    .popup-cta {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #98ece9 0%, #44bab5 55%, #239691 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .popup-cta:hover,
+    .popup-cta:focus-visible {
+      filter: brightness(0.95);
+      outline: 2px solid #0c7c70;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 440px) {
+      .page-wrap {
+        padding: 0;
+        align-items: stretch;
+        background-color: #ffffff;
+      }
+
+      .card-page {
+        max-width: none;
+        min-height: 100vh;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <main class="card-page">
+      <!-- Top-right organic gradient wave -->
+      <svg class="top-wave" viewBox="0 0 340 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="waveGrad" x1="20" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f2e286"/>
+            <stop offset="32%" stop-color="#a8c788"/>
+            <stop offset="68%" stop-color="#2f8d7b"/>
+            <stop offset="100%" stop-color="#066f66"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 0C72 48 168 38 220 100C272 162 296 196 340 264V0H22Z" fill="url(#waveGrad)"/>
+      </svg>
+
+      <!-- Header with layered heart icon & Get Your ID title -->
+      <header class="hero">
+        <a class="heart-link" href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp to Get Your ID">
+          <svg class="heart-svg" viewBox="0 0 110 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartGrad" x1="16" y1="10" x2="88" y2="84" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#dce085"/>
+                <stop offset="48%" stop-color="#4e9e7e"/>
+                <stop offset="100%" stop-color="#08736a"/>
+              </linearGradient>
+            </defs>
+            <!-- Filled gradient heart -->
+            <path d="M56 84C56 84 18 59 18 33C18 19 29 10 41 10C48 10 54 14 56 20C59 14 65 10 72 10C84 10 95 19 95 33C95 59 56 84 56 84Z" fill="url(#heartGrad)"/>
+            <!-- Offset subtle dark-teal heart outline -->
+            <path d="M47 84C47 84 10 60 10 33C10 20 20 11 32 11C39 11 45 15 47 21C50 15 56 11 63 11C75 11 85 20 85 33C85 60 47 84 47 84Z" stroke="#c8dfd9" stroke-width="1.8"/>
+            <!-- Second thin white heart outline -->
+            <path d="M51 82C51 82 14 58 14 31C14 18 24 9 36 9C43 9 49 13 51 19C54 13 60 9 67 9C79 9 89 18 89 31C89 58 51 82 51 82Z" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.88"/>
+          </svg>
+        </a>
+
+        <a href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer">
+          <h1 class="hero-title">Get Your ID!</h1>
+        </a>
+        <a href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer">
+          <p class="hero-subtitle">Instant WhatsApp support for quick and secure ID access.</p>
+        </a>
+      </header>
+
+      <!-- Main teal block replacing the login form -->
+      <section class="action-panel" aria-label="Get Your ID on WhatsApp">
+        <p class="panel-note">
+          Tap the button below to message us directly on WhatsApp and get your ID right away.
+        </p>
+
+        <a class="cta-btn" href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer">
+          Get Your ID
+        </a>
+      </section>
+
+      <!-- Bottom ring links -->
+      <footer class="footer-section">
+        <a class="or-label" href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer">
+          OR CONTACT WITH
+        </a>
+
+        <div class="ring-row">
+          <a class="ring-link ring-teal" href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp"></a>
+          <a class="ring-link ring-gold" href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer" aria-label="Get Your ID on WhatsApp"></a>
+          <a class="ring-link ring-teal" href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp"></a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Single instant pop-up (shown once after 1-second delay, no animation) -->
+  <div id="idPopup" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popupHeading">
+    <div class="popup-box">
+      <button type="button" id="closePopup" class="popup-close" aria-label="Close popup">&times;</button>
+
+      <a href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer" aria-label="Get Your ID on WhatsApp">
+        <svg class="popup-heart" viewBox="0 0 110 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="popupHeartGrad" x1="16" y1="10" x2="88" y2="84" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#dce085"/>
+              <stop offset="48%" stop-color="#4e9e7e"/>
+              <stop offset="100%" stop-color="#08736a"/>
+            </linearGradient>
+          </defs>
+          <path d="M56 84C56 84 18 59 18 33C18 19 29 10 41 10C48 10 54 14 56 20C59 14 65 10 72 10C84 10 95 19 95 33C95 59 56 84 56 84Z" fill="url(#popupHeartGrad)"/>
+          <path d="M51 82C51 82 14 58 14 31C14 18 24 9 36 9C43 9 49 13 51 19C54 13 60 9 67 9C79 9 89 18 89 31C89 58 51 82 51 82Z" stroke="#0c7c70" stroke-width="1.4" stroke-opacity="0.35"/>
+        </svg>
+      </a>
+
+      <a href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer">
+        <h2 id="popupHeading" class="popup-title">Get Your ID</h2>
+      </a>
+
+      <p class="popup-text">
+        Message us on WhatsApp now to get your ID quickly.
+      </p>
+
+      <a class="popup-cta" href="https://wa.me/918239093403?text=Hello%2C%20I%20want%20to%20get%20my%20ID" target="_blank" rel="noopener noreferrer">
+        Get Your ID on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var popup = document.getElementById("idPopup");
+      var closeBtn = document.getElementById("closePopup");
+
+      // Show single pop-up instantly after 1 second (no animation)
+      window.setTimeout(function () {
+        popup.classList.add("is-open");
+      }, 1000);
+
+      closeBtn.addEventListener("click", function () {
+        popup.classList.remove("is-open");
+      });
+
+      popup.addEventListener("click", function (event) {
+        if (event.target === popup) {
+          popup.classList.remove("is-open");
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          popup.classList.remove("is-open");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
